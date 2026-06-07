@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delvaux — Boulevard de Waterloo, Brussels</title>
+    
+    <!-- Google Fonts for Editorial Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+
+    <style>
+        /* Core Brand Aesthetics */
+        :root {
+            --color-bg: #FDFBF7; /* Warm alabaster cream */
+            --color-text-dark: #1A1A1A; /* Charcoal black */
+            --color-text-muted: #6E6A64; /* Soft warm grey */
+            --color-accent: #8E7A5F; /* Muted brass/gold */
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Montserrat', sans-serif;
+            --transition-smooth: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text-dark);
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--color-bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E5DFD5;
+        }
+
+        /* Minimal Header */
+        header {
+            width: 100%;
+            padding: 2.5rem 4vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+
+        .brand-logo {
+            font-family: var(--font-sans);
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 0.35em;
+            font-size: 1.1rem;
+            text-decoration: none;
+            color: var(--color-text-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            font-family: var(--font-sans);
+            font-weight: 300;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            text-decoration: none;
+            color: var(--color-text-muted);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover {
+            color: var(--color-text-dark);
+        }
+
+        /* Hero Section (Asymmetric & Editorial) */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            padding: 10vh 4vw 4vw 4vw;
+            align-items: center;
+            gap: 6vw;
+        }
+
+        .hero-text {
+            max-width: 520px;
+            padding-left: 2vw;
+        }
+
+        .hero-tagline {
+            font-family: var(--font-sans);
+            font-weight: 300;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--color-accent);
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 4vw, 4.2rem);
+            font-weight: 300;
+            line-height: 1.15;
+            margin-bottom: 2rem;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--color-text-muted);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        /* Elegant Button style (No bright gradients, just classic typography) */
+        .btn-editorial {
+            display: inline-flex;
+            align-items: center;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            text-decoration: none;
+            color: var(--color-text-dark);
+            border-bottom: 1px solid var(--color-text-dark);
+            padding-bottom: 6px;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-editorial:hover {
+            opacity: 0.6;
+            padding-left: 8px;
+        }
+
+        /* Hero Image Container (Designed to look like a gallery frame) */
+        .hero-image-container {
+            position: relative;
+            width: 100%;
+            height: 75vh;
+            background-color: #ECE7DF; /* Placeholder subtle background */
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Visual placeholder simulating an elegant luxury storefront shot */
+        .hero-image-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #e9e4dc 0%, #dfd9ce 100%);
+            position: relative;
+        }
+
+        .storefront-silhouette {
+            position: absolute;
+            bottom: 15%;
+            left: 10%;
+            width: 80%;
+            border-top: 1px solid rgba(26, 26, 26, 0.08);
+            padding-top: 1rem;
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: rgba(26, 26, 26, 0.4);
+        }
+
+        /* Brand Heritage / Story Section */
+        .story-section {
+            padding: 10vw 4vw;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .story-section h2 {
+            font-size: 2.2rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .story-section p {
+            font-size: 1.25rem;
+            color: var(--color-text-muted);
+            line-height: 1.8;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        /* Interactive Concierge & Appointment Form */
+        .appointment-section {
+            padding: 8vw 4vw;
+            background-color: #FAF6F0;
+            border-top: 1px solid #ECE7DF;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 6vw;
+        }
+
+        .appointment-info {
+            max-width: 440px;
+        }
+
+        .appointment-info h2 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .appointment-info p {
+            color: var(--color-text-muted);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .boutique-details {
+            list-style: none;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-text-dark);
+            line-height: 2.2;
+        }
+
+        .boutique-details a {
+            color: var(--color-text-dark);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: var(--transition-smooth);
+        }
+
+        .boutique-details a:hover {
+            border-bottom-color: var(--color-text-dark);
+        }
+
+        /* Custom Elegant Form Fields */
+        .booking-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .form-group-full {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 0.5rem;
+            color: var(--color-text-muted);
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #C4BEB4;
+            padding: 0.6rem 0;
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--color-text-dark);
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            border-bottom-color: var(--color-text-dark);
+        }
+
+        .btn-submit {
+            grid-column: span 2;
+            background-color: var(--color-text-dark);
+            color: var(--color-bg);
+            border: none;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            padding: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--color-accent);
+        }
+
+        /* Minimal Footer */
+        footer {
+            padding: 5rem 4vw;
+            border-top: 1px solid #ECE7DF;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-sans);
+            font-weight: 300;
+            font-size: 0.85rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-tagline {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .footer-meta {
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: rgba(26, 26, 26, 0.5);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 15vh;
+                gap: 4rem;
+            }
+
+            .hero-image-container {
+                height: 50vh;
+            }
+
+            .appointment-section {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+
+            .booking-form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group-full, .btn-submit {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <a href="#" class="brand-logo">Delvaux</a>
+        <nav class="nav-links">
+            <a href="#about">The Boutique</a>
+            <a href="#appointment">Appointments</a>
+        </nav>
+    </header>
+
+    <!-- Hero Showcase Section -->
+    <section class="hero" id="about">
+        <div class="hero-text">
+            <span class="hero-tagline">La Maison Fondée en 1829</span>
+            <h1>Boulevard de Waterloo, Brussels</h1>
+            <p>
+                In the heart of Brussels' historical shopping promenade, our Boulevard de Waterloo boutique showcases the convergence of Belgian luxury heritage and contemporary architecture. Discover our latest collections in an atmosphere designed to celebrate tactile luxury.
+            </p>
+            <a href="#appointment" class="btn-editorial">Request a Private View</a>
+        </div>
+        <div class="hero-image-container">
+            <!-- Simulated Architectural Framework instead of generic stock image -->
+            <div class="hero-image-placeholder">
+                <!-- If you have an image, replace the path here -->
+                <!-- <img src="your-boutique-image.jpg" style="width:100%; height:100%; object-fit:cover;" alt="Delvaux Storefront"> -->
+                <div class="storefront-silhouette">
+                    Delvaux Brussels &mdash; Boulevard de Waterloo 27
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pure Editorial Text Block -->
+    <section class="story-section">
+        <h2>Uncompromising Leather Craftsmanship</h2>
+        <p>
+            "Since our establishment as the Official Purveyor to the Royal Court of Belgium, we have treated leather goods not merely as accessories, but as structural objects of art. Our Brussels salons preserve this commitment to timeless design."
+        </p>
+    </section>
+
+    <!-- Intimate Concierge & Custom Booking Section -->
+    <section class="appointment-section" id="appointment">
+        <div class="appointment-info">
+            <h2>The Salon Experience</h2>
+            <p>
+                We invite you to schedule an intimate, tailored private appointment with one of our specialists to discover our collections at your leisure.
+            </p>
+            <ul class="boutique-details">
+                <li><strong>Address:</strong> Boulevard de Waterloo 27, 1000 Brussels</li>
+                <li><strong>Hours:</strong> Mon – Sat: 10:00 – 18:30</li>
+                <li><strong>Enquiries:</strong> <a href="mailto:delvaux.brussels@delvaux.com">delvaux.brussels@delvaux.com</a></li>
+            </ul>
+        </div>
+
+        <div class="booking-container">
+            <!-- A clean, custom contact form designed to feel personalized -->
+            <form class="booking-form" action="mailto:delvaux.brussels@delvaux.com" method="post" enctype="text/plain">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" required placeholder="E.g., Margaret Dupont">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="name@domain.com">
+                </div>
+                <div class="form-group">
+                    <label for="date">Preferred Date</label>
+                    <input type="date" id="date" name="preferred_date">
+                </div>
+                <div class="form-group">
+                    <label for="interest">Area of Interest</label>
+                    <select id="interest" name="interest">
+                        <option value="heritage">The Brillant & Heritage Classics</option>
+                        <option value="seasonal">New Seasonal Collections</option>
+                        <option value="gifting">Bespoke Gifting</option>
+                    </select>
+                </div>
+                <div class="form-group form-group-full">
+                    <label for="notes">Special requests or preferences</label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="Let us know how we can prepare for your visit..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Request Appointment</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Minimalistic Editorial Footer -->
+    <footer>
+        <div class="footer-logo">Delvaux</div>
+        <p class="footer-tagline">Official Purveyor to the Royal Court of Belgium since 1883.</p>
+        <div class="footer-meta">
+            &copy; 1829&ndash;2026 Delvaux. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
